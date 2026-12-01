@@ -1,3 +1,16 @@
+# Excalidraw Cracked
+
+A fork of [Excalidraw](https://github.com/excalidraw/excalidraw) (MIT) with Chrome-style vertical tab groups: every tab is its own canvas, all saved locally in the browser.
+
+- **Canvases sidebar** on the right: `+` for a new canvas, right-click a canvas for "Add to new group", right-click or `⋮` on a group to rename, recolor, ungroup or delete. Drag canvases between groups. Double-click to rename.
+- **Export as PDF**, **Export all canvases (backup)** and **Import backup…** in the main menu and the command palette.
+- **Share → Export to Link** puts the drawing itself in the link (no server). Opening it adds a "Shared canvas" tab.
+- Live collaboration is off: excalidraw.com's collab server only accepts its own site.
+- All of our code lives in `excalidraw-app/tabs/`, plus small hooks in `excalidraw-app/App.tsx`, `components/AppMainMenu.tsx` and `data/index.ts`, so upstream merges stay easy (`git fetch upstream && git merge upstream/master`).
+- End-to-end check: `yarn build && npx vite preview --port 5183` in `excalidraw-app/`, then `node excalidraw-app/tabs/e2e.mjs`.
+
+---
+
 <p align="center">
   <a href="https://excalidraw.com" target="_blank" rel="noopener">
     <picture>

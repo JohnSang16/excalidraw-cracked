@@ -1,0 +1,285 @@
+// Excalidraw Cracked tab sidebar (lives outside .excalidraw, so own tokens)
+.excalidraw-cracked-shell {
+  display: flex;
+  height: 100%;
+
+  > .excalidraw-app {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.ec-sidebar {
+  --ec-bg: #f4f4f8;
+  --ec-fg: #1b1b1f;
+  --ec-border: rgba(0, 0, 0, 0.08);
+  --ec-hover: rgba(0, 0, 0, 0.05);
+  --ec-active: #e0dfff;
+  --ec-btn: rgba(0, 0, 0, 0.05);
+
+  width: 240px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--ec-bg);
+  color: var(--ec-fg);
+  border-left: 1px solid var(--ec-border);
+  font-family: Assistant, system-ui, sans-serif;
+  font-size: 14px;
+  overflow: hidden;
+  transition: width 0.15s ease;
+
+  &--dark {
+    --ec-bg: #232329;
+    --ec-fg: #e3e3e8;
+    --ec-border: rgba(255, 255, 255, 0.08);
+    --ec-hover: rgba(255, 255, 255, 0.06);
+    --ec-active: #403e6a;
+    --ec-btn: rgba(255, 255, 255, 0.07);
+  }
+
+  &--closed {
+    width: 0;
+    border-left: 0;
+  }
+
+  &__list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 8px;
+    min-width: 224px;
+  }
+
+  &__add {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--ec-btn);
+    color: inherit;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ec-hover);
+      filter: brightness(1.15);
+    }
+  }
+}
+
+.ec-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px 7px 10px;
+  margin: 1px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    background: var(--ec-hover);
+  }
+
+  &--active,
+  &--active:hover {
+    background: var(--ec-active);
+    font-weight: 600;
+  }
+
+  &__title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__rename {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid #6965db;
+    border-radius: 4px;
+    padding: 1px 4px;
+    outline: none;
+  }
+
+  &__close {
+    margin-left: auto;
+    border: 0;
+    background: none;
+    color: inherit;
+    opacity: 0.55;
+    border-radius: 5px;
+    padding: 2px 5px;
+    font-size: 13px;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 1;
+      background: var(--ec-hover);
+    }
+  }
+}
+
+.ec-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 3px 8px;
+  margin: 10px 0 3px;
+  border-radius: 8px;
+  color: #1b1b1f;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+
+  &__name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__btn {
+    border: 0;
+    background: none;
+    color: inherit;
+    border-radius: 5px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    cursor: pointer;
+    font-size: 15px;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  &__chev {
+    display: flex;
+    width: 16px;
+    height: 16px;
+    opacity: 0.8;
+    transition: transform 0.15s ease;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &--up {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__tabs {
+    margin-left: 6px;
+    padding-left: 6px;
+    border-left: 3px solid;
+  }
+}
+
+.ec-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 200px;
+  box-sizing: border-box;
+  padding: 6px;
+  border-radius: 10px;
+  background: #fff;
+  color: #1b1b1f;
+  font-family: Assistant, system-ui, sans-serif;
+  font-size: 14px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 8px 30px rgba(0, 0, 0, 0.18);
+
+  &--dark {
+    background: #2b2b31;
+    color: #e3e3e8;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 30px rgba(0, 0, 0, 0.55);
+  }
+
+  &--group {
+    width: 270px;
+    padding: 12px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(105, 101, 219, 0.14);
+    }
+  }
+
+  &__name {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 2px solid #8ab4f8;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    outline: none;
+  }
+
+  &__colors {
+    display: flex;
+    gap: 7px;
+    padding: 0 2px 4px;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid rgba(128, 128, 128, 0.25);
+    margin: 8px 0;
+  }
+}
+
+.ec-color {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &--on {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #888;
+  }
+
+  .ec-menu--dark &--on {
+    box-shadow: 0 0 0 2px #2b2b31, 0 0 0 4px #ddd;
+  }
+}
+
+.ec-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+}
+
+@media (max-width: 599px) {
+  .ec-sidebar:not(.ec-sidebar--closed) {
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+  }
+}

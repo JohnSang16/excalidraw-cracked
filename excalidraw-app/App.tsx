@@ -29,7 +29,6 @@ import {
   isTestEnv,
   preventUnload,
   resolvablePromise,
-  isRunningInIframe,
   isDevEnv,
 } from "@excalidraw/common";
 import polyfill from "@excalidraw/excalidraw/polyfill";
@@ -46,6 +45,9 @@ import {
   exportToPlus,
   share,
   youtubeIcon,
+  ExportIcon,
+  downloadIcon,
+  LoadIcon,
 } from "@excalidraw/excalidraw/components/icons";
 import { isElementLink } from "@excalidraw/element";
 import {
@@ -147,7 +149,35 @@ import { ExcalidrawPlusIframeExport } from "./ExcalidrawPlusIframeExport";
 
 import "./index.scss";
 
-import { ExcalidrawPlusPromoBanner } from "./components/ExcalidrawPlusPromoBanner";
+import {
+  TabsConfirmDialog,
+  TabsSidebar,
+  getAppFormFactor,
+  onSceneChange,
+  sidebarOpenAtom,
+  toggleSidebar,
+  useTabActions,
+} from "./tabs/Tabs";
+
+const tabsIcon = (
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    role="img"
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect x="3" y="4" width="18" height="16" rx="2" />
+    <path d="M14 4v16M16.5 8h2M16.5 11h2M16.5 14h2" />
+  </svg>
+);
+import { referencedFileIds } from "./tabs/tabsStore";
 import { AppSidebar } from "./components/AppSidebar";
 
 import type { CollabAPI } from "./collab/Collab";
@@ -377,7 +407,9 @@ const ExcalidrawWrapper = () => {
   const excalidrawAPI = useExcalidrawAPI();
 
   const [errorMessage, setErrorMessage] = useState("");
-  const isCollabDisabled = isRunningInIframe();
+  // ponytail: excalidraw.com's public collab server rejects other origins;
+  // self-host excalidraw-room and set VITE_APP_WS_SERVER_URL to turn this on.
+  const isCollabDisabled = true;
 
   const { editorTheme, appTheme, setAppTheme } = useHandleAppTheme();
 
@@ -452,6 +484,9 @@ const ExcalidrawWrapper = () => {
   });
 
   const [, forceRefresh] = useState(false);
+
+  const tabActions = useTabActions(excalidrawAPI, isCollaborating);
+  const tabsOpen = useAtomValue(sidebarOpenAtom);
 
   useEffect(() => {
     if (isDevEnv()) {
@@ -549,9 +584,11 @@ const ExcalidrawWrapper = () => {
           }
           // on fresh load, clear unused files from IDB (from previous
           // session)
-          LocalData.fileStorage.clearObsoleteFiles({
-            currentFileIds: fileIds,
-          });
+          referencedFileIds().then((otherIds) =>
+            LocalData.fileStorage.clearObsoleteFiles({
+              currentFileIds: [...fileIds, ...otherIds],
+            }),
+          );
         }
       }
     },
@@ -727,6 +764,8 @@ const ExcalidrawWrapper = () => {
   ) => {
     if (collabAPI?.isCollaborating()) {
       collabAPI.syncElements(elements);
+    } else {
+      onSceneChange(elements, appState);
     }
 
     // this check is redundant, but since this is a hot path, it's best
@@ -915,46 +954,8 @@ const ExcalidrawWrapper = () => {
     );
   }
 
-  const ExcalidrawPlusCommand = {
-    label: "Excalidraw+",
-    category: DEFAULT_CATEGORIES.links,
-    predicate: true,
-    icon: <div style={{ width: 14 }}>{ExcalLogo}</div>,
-    keywords: ["plus", "cloud", "server"],
-    perform: () => {
-      window.open(
-        `${
-          import.meta.env.VITE_APP_PLUS_LP
-        }/plus?utm_source=excalidraw&utm_medium=app&utm_content=command_palette`,
-        "_blank",
-      );
-    },
-  };
-  const ExcalidrawPlusAppCommand = {
-    label: "Sign up",
-    category: DEFAULT_CATEGORIES.links,
-    predicate: true,
-    icon: <div style={{ width: 14 }}>{ExcalLogo}</div>,
-    keywords: [
-      "excalidraw",
-      "plus",
-      "cloud",
-      "server",
-      "signin",
-      "login",
-      "signup",
-    ],
-    perform: () => {
-      window.open(
-        `${
-          import.meta.env.VITE_APP_PLUS_APP
-        }?utm_source=excalidraw&utm_medium=app&utm_content=command_palette`,
-        "_blank",
-      );
-    },
-  };
-
   return (
+    <div className="excalidraw-cracked-shell">
     <div
       style={{ height: "100%" }}
       className={clsx("excalidraw-app", {
@@ -970,6 +971,7 @@ const ExcalidrawWrapper = () => {
         isCollaborating={isCollaborating}
         onPointerUpdate={collabAPI?.onPointerUpdate}
         UIOptions={{
+          getFormFactor: getAppFormFactor,
           canvasActions: {
             toggleTheme: true,
             export: {
@@ -1009,26 +1011,34 @@ const ExcalidrawWrapper = () => {
         theme={editorTheme}
         onThemeChange={setAppTheme}
         renderTopRightUI={(isMobile) => {
-          if (isMobile || !collabAPI || !isCollabAvailable) {
-            return null;
-          }
-
+          const showCollab = !isMobile && collabAPI && isCollabAvailable;
+          const showShare = !isMobile;
           return (
             <div className="excalidraw-ui-top-right">
-              {excalidrawAPI?.getEditorInterface().formFactor === "desktop" && (
-                <ExcalidrawPlusPromoBanner
-                  isSignedIn={isExcalidrawPlusSignedUser}
+              {showCollab && collabError.message && (
+                <CollabError collabError={collabError} />
+              )}
+              {showShare && (
+                <LiveCollaborationTrigger
+                  isCollaborating={isCollaborating}
+                  onSelect={() =>
+                    setShareDialogState({ isOpen: true, type: "share" })
+                  }
+                  editorInterface={editorInterface}
                 />
               )}
-
-              {collabError.message && <CollabError collabError={collabError} />}
-              <LiveCollaborationTrigger
-                isCollaborating={isCollaborating}
-                onSelect={() =>
-                  setShareDialogState({ isOpen: true, type: "share" })
-                }
-                editorInterface={editorInterface}
-              />
+              <button
+                type="button"
+                className="sidebar-trigger__label-element"
+                title="Canvases"
+                aria-label="Toggle canvases sidebar"
+                aria-pressed={tabsOpen}
+                onClick={toggleSidebar}
+              >
+                <div className="sidebar-trigger default-sidebar-trigger">
+                  <div>{tabsIcon}</div>
+                </div>
+              </button>
             </div>
           );
         }}
@@ -1049,7 +1059,9 @@ const ExcalidrawWrapper = () => {
           isCollabEnabled={isCollabAvailable}
           theme={appTheme}
           refresh={() => forceRefresh((prev) => !prev)}
+          tabActions={tabActions}
         />
+        <TabsConfirmDialog />
         <AppWelcomeScreen
           onCollabDialogOpen={onCollabDialogOpen}
           isCollabEnabled={isCollabAvailable}
@@ -1171,7 +1183,7 @@ const ExcalidrawWrapper = () => {
             {
               label: t("labels.share"),
               category: DEFAULT_CATEGORIES.app,
-              predicate: isCollabAvailable,
+              predicate: true,
               icon: share,
               keywords: [
                 "link",
@@ -1263,31 +1275,35 @@ const ExcalidrawWrapper = () => {
                 );
               },
             },
-            ...(isExcalidrawPlusSignedUser
-              ? [
-                  {
-                    ...ExcalidrawPlusAppCommand,
-                    label: "Sign in / Go to Excalidraw+",
-                  },
-                ]
-              : [ExcalidrawPlusCommand, ExcalidrawPlusAppCommand]),
-
+            ...[
+              { label: "New canvas", perform: () => tabActions.addTab(null), keywords: ["tab", "add", "create"] },
+              { label: "Next canvas", perform: () => tabActions.cycle(1), keywords: ["tab", "switch"] },
+              { label: "Previous canvas", perform: () => tabActions.cycle(-1), keywords: ["tab", "switch"] },
+              { label: "Toggle canvases sidebar", perform: toggleSidebar, keywords: ["tabs", "groups", "sidebar"] },
+            ].map((c) => ({ ...c, category: "Canvases", icon: tabsIcon, predicate: true })),
             {
-              label: t("overwriteConfirm.action.excalidrawPlus.button"),
+              label: "Export as PDF",
               category: DEFAULT_CATEGORIES.export,
-              icon: exportToPlus,
+              icon: ExportIcon,
               predicate: true,
-              keywords: ["plus", "export", "save", "backup"],
-              perform: () => {
-                if (excalidrawAPI) {
-                  exportToExcalidrawPlus(
-                    excalidrawAPI.getSceneElements(),
-                    excalidrawAPI.getAppState(),
-                    excalidrawAPI.getFiles(),
-                    excalidrawAPI.getName(),
-                  );
-                }
-              },
+              keywords: ["pdf", "download", "print"],
+              perform: tabActions.exportPDF,
+            },
+            {
+              label: "Export all canvases (backup)",
+              category: DEFAULT_CATEGORIES.export,
+              icon: downloadIcon,
+              predicate: true,
+              keywords: ["backup", "download", "all"],
+              perform: tabActions.backup,
+            },
+            {
+              label: "Import backup…",
+              category: DEFAULT_CATEGORIES.export,
+              icon: LoadIcon,
+              predicate: true,
+              keywords: ["restore", "backup", "import"],
+              perform: tabActions.importBackup,
             },
             {
               label: t("labels.installPWA"),
@@ -1314,6 +1330,8 @@ const ExcalidrawWrapper = () => {
           />
         )}
       </Excalidraw>
+    </div>
+    <TabsSidebar api={excalidrawAPI} actions={tabActions} theme={editorTheme} />
     </div>
   );
 };

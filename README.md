@@ -1,15 +1,53 @@
 # Excalidraw Cracked
 
-A fork of [Excalidraw](https://github.com/excalidraw/excalidraw) (MIT) with Chrome-style vertical tab groups: every tab is its own canvas, all saved locally in the browser.
+A personal fork of [Excalidraw](https://github.com/excalidraw/excalidraw). I kept getting frustrated that I couldn't easily save or switch between multiple canvases without paying for Excalidraw+, so I added that. It's built for my own use, but you're free to take it, fork it, or steal whatever is useful. Same MIT license as Excalidraw.
 
-- **Canvases sidebar** on the right: `+` for a new canvas, right-click a canvas for "Add to new group", right-click or `⋮` on a group to rename, recolor, ungroup or delete. Drag canvases between groups. Double-click to rename.
-- **Export as PDF**, **Export all canvases (backup)** and **Import backup…** in the main menu and the command palette.
-- **Share → Export to Link** puts the drawing itself in the link (no server). Opening it adds a "Shared canvas" tab.
-- Live collaboration is off: excalidraw.com's collab server only accepts its own site.
-- All of our code lives in `excalidraw-app/tabs/`, plus small hooks in `excalidraw-app/App.tsx`, `components/AppMainMenu.tsx` and `data/index.ts`, so upstream merges stay easy (`git fetch upstream && git merge upstream/master`).
-- End-to-end check: `yarn build && npx vite preview --port 5183` in `excalidraw-app/`, then `node excalidraw-app/tabs/e2e.mjs`.
+Live: https://excalidraw-cracked.vercel.app
+
+## What's different from Excalidraw
+
+**Vertical tab groups.** A sidebar on the right works like Chrome's vertical tabs. Every tab is its own canvas.
+
+- `+` makes a new canvas, `✕` deletes one (with a confirm)
+- Right click a canvas to add it to a new or existing group
+- Right click a group (or its `⋮`) to name it, pick a color, ungroup it, or delete it
+- Drag canvases between groups, double click to rename, click a group to collapse it
+- The left properties panel switches to its compact version while the sidebar is open, so the canvas keeps its room
+
+**Saving and exporting.**
+
+- Export as PDF, next to the usual PNG / SVG / `.excalidraw` options
+- Export all canvases (backup) downloads every canvas and group as one file, and Import backup restores it
+
+**Sharing, the fallback version.** I'm not hosting a server for this, so:
+
+- Share → Export to Link still works, but the link carries the drawing itself (compressed into the URL). Opening it adds a read only copy as a new "Shared canvas" tab. Big drawings, especially with images, make long links.
+- **No live collaboration.** You can't edit the same canvas with someone else at the same time. Excalidraw's collab and link servers only accept excalidraw.com, and running my own isn't worth it for personal use. If you want it, self host [excalidraw-room](https://github.com/excalidraw/excalidraw-room) and point `VITE_APP_WS_SERVER_URL` at it.
+- The Excalidraw+ upsells (promo banner, sign up, export to Plus) are removed.
+
+Everything else is stock Excalidraw: same editor, tools, menu, command palette, themes, and shortcuts.
+
+## Where your stuff is stored
+
+Nothing leaves your browser. The canvas you have open is saved the same way Excalidraw normally does it (browser local storage, with images in IndexedDB). Every canvas also gets its own snapshot in a separate IndexedDB store, and the tab and group list lives in local storage. Switching tabs swaps those snapshots in and out.
+
+That means your canvases are tied to one browser on one device. Clearing site data wipes them, and a different browser or computer starts empty. Use **Export all canvases (backup)** now and then if you care about something.
+
+## Running it
+
+```bash
+yarn install
+yarn build
+cd excalidraw-app && npx vite preview --port 5183
+```
+
+`node excalidraw-app/tabs/e2e.mjs` runs an end to end check against `http://localhost:5183` (needs Playwright and Chrome).
+
+All of my code lives in `excalidraw-app/tabs/`, plus small hooks in `excalidraw-app/App.tsx`, `excalidraw-app/components/AppMainMenu.tsx` and `excalidraw-app/data/index.ts`. `master` mirrors upstream, `main` is this fork, so pulling in new Excalidraw releases is `git fetch upstream && git merge upstream/master`.
 
 ---
+
+The original Excalidraw README follows.
 
 <p align="center">
   <a href="https://excalidraw.com" target="_blank" rel="noopener">

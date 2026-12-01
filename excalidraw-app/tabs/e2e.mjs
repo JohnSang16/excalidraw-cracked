@@ -5,7 +5,9 @@ const SHOTS = process.env.SHOTS || "/tmp";
 const b = await chromium.launch({ channel: "chrome" });
 const R = {}, errs = [];
 const mk = async (opts = {}, init) => {
-  const ctx = await b.newContext({ viewport: { width: 1440, height: 860 }, acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write"], ...opts });
+  const { showIntro, ...ctxOpts } = opts;
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 860 }, acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write"], ...ctxOpts });
+  if (!opts.showIntro) await ctx.addInitScript(() => localStorage.setItem("excalidraw-cracked:intro-seen", "1"));
   if (init) await ctx.addInitScript(init);
   const p = await ctx.newPage();
   p.on("pageerror", (e) => errs.push(e.message));
@@ -43,6 +45,16 @@ const settle = (p, ms = 900) => p.waitForTimeout(ms);
   await ctx.close();
 }
 
+// 0. first-run intro popup, shown once
+{
+  const [c, q] = await mk({ showIntro: true });
+  await q.goto(URL); await ready(q); await settle(q);
+  R.introTitle = await q.locator(".ec-intro").innerText().then((x) => x.split("\n")[0]).catch(() => "none");
+  await q.screenshot({ path: `${SHOTS}/f0-intro.png` });
+  await q.click(".ec-intro >> text=Got it"); await q.reload(); await ready(q); await settle(q);
+  R.introAfterDismiss = await q.locator(".ec-intro").count();
+  await c.close();
+}
 const [ctx, p] = await mk();
 await p.goto(URL); await ready(p); await settle(p);
 // 2. layout: compact styles panel while sidebar open, full when closed, no phone UI

@@ -1,212 +1,31 @@
-# Excalidraw Cracked
+# excalidraw cracked
 
-A personal fork of [Excalidraw](https://github.com/excalidraw/excalidraw). I kept getting frustrated that I couldn't easily save or switch between multiple canvases without paying for Excalidraw+, so I added that. It's built for my own use, but you're free to take it, fork it, or steal whatever is useful. Same MIT license as Excalidraw.
+a personal fork of [excalidraw](https://github.com/excalidraw/excalidraw). i got frustrated that i couldn't easily save or open multiple canvases without paying for excalidraw+, so i added it. built for my own use, but take whatever you want. same mit license.
 
-Live: https://excalidraw-cracked.vercel.app
+live: https://excalidraw-cracked.vercel.app
 
-## What's different from Excalidraw
+## what's different
 
-**Vertical tab groups.** A sidebar on the right works like Chrome's vertical tabs. Every tab is its own canvas.
+- **vertical tab groups.** a sidebar on the right like chrome's vertical tabs. every tab is its own canvas. `+` for new, right click to group, recolor, rename or delete, drag between groups.
+- **pdf export and full backups.** export a canvas as pdf, or every canvas and group as one json file you can import later.
+- **sharing is a fallback.** i'm not hosting a server, so "export to link" packs the drawing into the link itself and opening it adds a read only copy as a new tab. there's **no live collaboration**, so you can't edit the same canvas with someone else. excalidraw's servers only accept excalidraw.com. self host [excalidraw-room](https://github.com/excalidraw/excalidraw-room) if you want it back.
+- **no excalidraw+ upsells.**
 
-- `+` makes a new canvas, `✕` deletes one (with a confirm)
-- Right click a canvas to add it to a new or existing group
-- Right click a group (or its `⋮`) to name it, pick a color, ungroup it, or delete it
-- Drag canvases between groups, double click to rename, click a group to collapse it
-- The left properties panel switches to its compact version while the sidebar is open, so the canvas keeps its room
+everything else is stock excalidraw.
 
-**Saving and exporting.**
+## where it's stored
 
-- Export as PDF, next to the usual PNG / SVG / `.excalidraw` options
-- Export all canvases (backup) downloads every canvas and group as one file, and Import backup restores it
+nothing leaves your browser. each canvas is saved in the browser's indexeddb, and the tab list in local storage. that means one browser on one device: clearing site data wipes it, and another browser or computer starts empty. export a backup if you care about something or want to move it.
 
-**Sharing, the fallback version.** I'm not hosting a server for this, so:
-
-- Share → Export to Link still works, but the link carries the drawing itself (compressed into the URL). Opening it adds a read only copy as a new "Shared canvas" tab. Big drawings, especially with images, make long links.
-- **No live collaboration.** You can't edit the same canvas with someone else at the same time. Excalidraw's collab and link servers only accept excalidraw.com, and running my own isn't worth it for personal use. If you want it, self host [excalidraw-room](https://github.com/excalidraw/excalidraw-room) and point `VITE_APP_WS_SERVER_URL` at it.
-- The Excalidraw+ upsells (promo banner, sign up, export to Plus) are removed.
-
-Everything else is stock Excalidraw: same editor, tools, menu, command palette, themes, and shortcuts.
-
-## Where your stuff is stored
-
-Nothing leaves your browser. The canvas you have open is saved the same way Excalidraw normally does it (browser local storage, with images in IndexedDB). Every canvas also gets its own snapshot in a separate IndexedDB store, and the tab and group list lives in local storage. Switching tabs swaps those snapshots in and out.
-
-That means your canvases are tied to one browser on one device. Clearing site data wipes them, and a different browser or computer starts empty. Use **Export all canvases (backup)** now and then if you care about something.
-
-## Running it
+## running it
 
 ```bash
-yarn install
-yarn build
+yarn install && yarn build
 cd excalidraw-app && npx vite preview --port 5183
 ```
 
-`node excalidraw-app/tabs/e2e.mjs` runs an end to end check against `http://localhost:5183` (needs Playwright and Chrome).
-
-All of my code lives in `excalidraw-app/tabs/`, plus small hooks in `excalidraw-app/App.tsx`, `excalidraw-app/components/AppMainMenu.tsx` and `excalidraw-app/data/index.ts`. `master` mirrors upstream, `main` is this fork, so pulling in new Excalidraw releases is `git fetch upstream && git merge upstream/master`.
+my code lives in `excalidraw-app/tabs/`. `master` mirrors upstream, `main` is this fork, so updating is `git fetch upstream && git merge upstream/master`.
 
 ---
 
-The original Excalidraw README follows.
-
-<p align="center">
-  <a href="https://excalidraw.com" target="_blank" rel="noopener">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
-      <img alt="Excalidraw whiteboard: hand-drawn like diagrams, real-time collaboration, end-to-end encrypted, free and open source" src=".github/assets/banner-light.png" width="100%">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://excalidraw.com"><b>Excalidraw Editor</b></a> ·
-  <a href="https://plus.excalidraw.com/docs/sdk">Documentation</a> ·
-  <a href="https://www.npmjs.com/package/@excalidraw/excalidraw">npm</a> ·
-  <a href="https://plus.excalidraw.com/blog">Blog</a> ·
-  <a href="https://plus.excalidraw.com">Excalidraw+</a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/excalidraw/excalidraw/blob/master/LICENSE">
-    <img alt="Excalidraw is released under the MIT license." src="https://img.shields.io/badge/license-MIT-blue.svg"  /></a>
-  <a href="https://www.npmjs.com/package/@excalidraw/excalidraw">
-    <img alt="npm downloads/month" src="https://img.shields.io/npm/dm/@excalidraw/excalidraw"  /></a>
-  <a href="https://plus.excalidraw.com/docs/sdk/contributing">
-    <img alt="PRs welcome!" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat"  /></a>
-  <a href="https://discord.gg/UexuTaE">
-    <img alt="Chat on Discord" src="https://img.shields.io/discord/723672430744174682?color=738ad6&label=Chat%20on%20Discord&logo=discord&logoColor=ffffff&widget=false"/></a>
-  <a href="https://deepwiki.com/excalidraw/excalidraw">
-    <img alt="Ask DeepWiki" src="https://deepwiki.com/badge.svg" /></a>
-  <a href="https://twitter.com/excalidraw">
-    <img alt="Follow Excalidraw on Twitter" src="https://img.shields.io/twitter/follow/excalidraw.svg?label=follow+@excalidraw&style=social&logo=twitter"/></a>
-</p>
-
-An open source virtual whiteboard with a hand-drawn style, collaborative and end-to-end encrypted. Sketch diagrams, wireframes or whatever you like at [excalidraw.com](https://excalidraw.com), or embed the editor in your own app with the [`@excalidraw/excalidraw`](https://www.npmjs.com/package/@excalidraw/excalidraw) React component.
-
-## Features
-
-The Excalidraw editor (npm package) supports:
-
-- 💯 **Free and open source**: MIT licensed.
-- 🎨 **Infinite canvas**: zoom and pan without running out of room, with a minimap to find your way around.
-- ✍️ **Hand-drawn style**: shapes, arrows and text that look sketched, with a choice of fonts, in light or dark mode.
-- ⚒️ **Wide range of tools**: rectangle, diamond, ellipse, arrow, line, free-draw, text, sticky notes, frames, web embeds, laser pointer, eraser and more.
-- ➡️ **Arrows that follow your shapes**: arrow binding, labeled arrows and elbow arrows.
-- 🔀 **Flowcharts from the keyboard**: Ctrl/Cmd+arrow keys add the next node, Alt+arrow keys move between nodes.
-- 🧜 **Mermaid diagrams**: paste a Mermaid definition and get shapes you can keep editing, with [Mermaid to Excalidraw](https://github.com/excalidraw/mermaid-to-excalidraw).
-- 📊 **Charts**: paste spreadsheet data and get a bar, line or radar chart.
-- 📷 **Images and shape libraries**: drop in images and crop them, and reuse shapes from [public libraries](https://libraries.excalidraw.com) or your own.
-- 🔍 **Command palette and search**: run any action, or find text in the scene, from the keyboard.
-- 🖼️ **Export to PNG, SVG and clipboard**: or save the drawing as an `.excalidraw` JSON file, an open format.
-- 🌐 **Localization (i18n)**: translated by the community.
-- 🏗️ **Customizable**: props, an imperative API and UI you can extend when you embed it.
-
-## Excalidraw.com
-
-The app hosted at [excalidraw.com](https://excalidraw.com) is a minimal showcase of what you can build with Excalidraw. Its [source code](https://github.com/excalidraw/excalidraw/tree/master/excalidraw-app) is part of this repository as well, and the app features:
-
-- 📡 **PWA support**: works offline.
-- 🤼 **Real-time collaboration**: draw together in the same scene.
-- 🔒 **End-to-end encryption**: the server can't read what you draw.
-- 💾 **Local-first**: autosaves to the browser.
-- 🔗 **Shareable links**: export to a read-only link you can share with others.
-- ✨ **Generative AI**: text to diagram and wireframe to code.
-
-We'll be adding these features as drop-in plugins for the npm package in the future.
-
-## Quick start
-
-**Note:** the following instructions are for installing the Excalidraw [npm package](https://www.npmjs.com/package/@excalidraw/excalidraw) when integrating Excalidraw into your own app. To run the repository locally for development, please refer to our [Development Guide](https://plus.excalidraw.com/docs/sdk/development).
-
-```bash
-npm install react react-dom @excalidraw/excalidraw
-# or
-yarn add react react-dom @excalidraw/excalidraw
-```
-
-To try unreleased changes, use `@excalidraw/excalidraw@next`.
-
-```tsx
-import { Excalidraw } from "@excalidraw/excalidraw";
-import "@excalidraw/excalidraw/index.css";
-
-export default function App() {
-  return (
-    <div style={{ height: "100vh" }}>
-      <Excalidraw />
-    </div>
-  );
-}
-```
-
-Excalidraw fills its parent, so the parent needs a height. See [installation](https://plus.excalidraw.com/docs/sdk/excalidraw/installation) and [integration](https://plus.excalidraw.com/docs/sdk/excalidraw/integration) for Next.js and other setups.
-
-## Excalidraw+
-
-[Excalidraw+](https://plus.excalidraw.com) is the hosted workspace for teams, built on this editor. Using it also supports the open source project. On top of everything above, you get:
-
-- ☁️ **Unlimited scenes, saved to the cloud**: organized in collections, with a dashboard to find them again.
-- 👥 **Team workspaces**: access management, sharing with edit or view rights, read-only links and embeds.
-- 💬 **Comments, voice hangouts and screensharing**: discuss a scene where you draw it.
-- 🎞️ **Presentations**: turn frames into slides, present them live and export them to PDF or PPTX.
-- ✨ **More AI**: 100 requests a day for text to diagram and wireframe to code, or bring your own key.
-- 🤖 **MCP server and REST API**: let AI agents and scripts read and edit your scenes. See the [MCP](https://plus.excalidraw.com/docs/mcp) and [API](https://plus.excalidraw.com/docs/api) docs.
-- 🔌 **Integrations**: bring your scenes into the tools your team already works in.
-- 🏢 **Enterprise ready**: SSO (SAML or OIDC), admin controls for sharing and AI, and audit logs.
-- 🔐 **Security**: two-factor authentication that admins can require of every member, encryption at rest and in transit, daily backups and SOC 2 Type 2. See [security and compliance](https://plus.excalidraw.com/security-and-compliance).
-
-**[Try Excalidraw+ free for 14 days](https://plus.excalidraw.com)** · [Pricing](https://plus.excalidraw.com/pricing)
-
-## Excalidraw CLI
-
-The [Excalidraw CLI](https://github.com/excalidraw/cli) brings Excalidraw to your terminal, scripts and AI agents. It renders drawings and converts Mermaid diagrams on your computer, free and without an account:
-
-```bash
-npx @excalidraw/cli render drawing.excalidraw --out drawing.png
-npx @excalidraw/cli mermaid flow.mmd --out flow.excalidraw
-```
-
-Log in to Excalidraw+ and it manages your workspace too: scenes, collections, share links and presentations. `excalidraw mcp` gives AI agents the Excalidraw+ drawing tools through the same login. See the [CLI docs](https://plus.excalidraw.com/docs/cli).
-
-## Documentation
-
-📚 **[plus.excalidraw.com/docs/sdk](https://plus.excalidraw.com/docs/sdk)**
-
-- [Installation](https://plus.excalidraw.com/docs/sdk/excalidraw/installation) and [integration](https://plus.excalidraw.com/docs/sdk/excalidraw/integration)
-- [API: props, methods and utilities](https://plus.excalidraw.com/docs/sdk/excalidraw/api)
-- [Customizing styles](https://plus.excalidraw.com/docs/sdk/excalidraw/customizing-styles)
-- [FAQ](https://plus.excalidraw.com/docs/sdk/excalidraw/faq)
-- [Self-hosting the open source editor](https://plus.excalidraw.com/docs/self-hosting/excalidraw-open-source-selfhosting)
-- [Development](https://plus.excalidraw.com/docs/sdk/development) and [the codebase](https://plus.excalidraw.com/docs/sdk/codebase/json-schema)
-
-## Contributing
-
-- Missing something or found a bug? [Report here](https://github.com/excalidraw/excalidraw/issues).
-- Want to contribute? Check out our [contribution guide](https://plus.excalidraw.com/docs/sdk/contributing) or let us know on [Discord](https://discord.gg/UexuTaE).
-- Want to help with translations? See the [translation guide](https://plus.excalidraw.com/docs/sdk/contributing#translating).
-
-## Integrations
-
-- [npm package](https://www.npmjs.com/package/@excalidraw/excalidraw)
-- [Excalidraw CLI](https://github.com/excalidraw/cli)
-- [Mermaid to Excalidraw](https://github.com/excalidraw/mermaid-to-excalidraw)
-- [Excalidraw MCP](https://github.com/excalidraw/excalidraw-mcp)
-- [VScode extension](https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor)
-
-## Who's integrating Excalidraw
-
-[Google Cloud](https://googlecloudcheatsheet.withgoogle.com/architecture) • [Meta](https://meta.com/) • [CodeSandbox](https://codesandbox.io/) • [Obsidian Excalidraw](https://github.com/zsviczian/obsidian-excalidraw-plugin) • [Replit](https://replit.com/) • [Slite](https://slite.com/) • [Notion](https://notion.so/) • [HackerRank](https://www.hackerrank.com/) • and many others
-
-## Sponsors & support
-
-If you like the project, you can become a sponsor at [Open Collective](https://opencollective.com/excalidraw) or use [Excalidraw+](https://plus.excalidraw.com/).
-
-## Thank you for supporting Excalidraw
-
-[<img src="https://opencollective.com/excalidraw/tiers/sponsors/0/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/0/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/1/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/1/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/2/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/2/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/3/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/3/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/4/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/4/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/5/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/5/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/6/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/6/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/7/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/7/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/8/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/8/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/9/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/9/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/10/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/10/website)
-
-<a href="https://opencollective.com/excalidraw#category-CONTRIBUTE" target="_blank"><img src="https://opencollective.com/excalidraw/tiers/backers.svg?avatarHeight=32"/></a>
-
-Last but not least, we're thankful to these companies for offering their services for free:
-
-[![Vercel](./.github/assets/vercel.svg)](https://vercel.com) [![Sentry](./.github/assets/sentry.svg)](https://sentry.io) [![Crowdin](./.github/assets/crowdin.svg)](https://crowdin.com)
+original excalidraw readme: https://github.com/excalidraw/excalidraw#readme

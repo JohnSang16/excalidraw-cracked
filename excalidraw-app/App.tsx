@@ -151,6 +151,7 @@ import "./index.scss";
 
 import {
   TabsConfirmDialog,
+  TabsIntroDialog,
   TabsSidebar,
   getAppFormFactor,
   onSceneChange,
@@ -1062,6 +1063,7 @@ const ExcalidrawWrapper = () => {
           tabActions={tabActions}
         />
         <TabsConfirmDialog />
+        <TabsIntroDialog actions={tabActions} />
         <AppWelcomeScreen
           onCollabDialogOpen={onCollabDialogOpen}
           isCollabEnabled={isCollabAvailable}

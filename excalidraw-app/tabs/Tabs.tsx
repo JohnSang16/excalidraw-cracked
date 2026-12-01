@@ -5,6 +5,8 @@ import { jsPDF } from "jspdf";
 
 import { CaptureUpdateAction, exportScene } from "@excalidraw/excalidraw";
 import ConfirmDialog from "@excalidraw/excalidraw/components/ConfirmDialog";
+import { Dialog } from "@excalidraw/excalidraw/components/Dialog";
+import { FilledButton } from "@excalidraw/excalidraw/components/FilledButton";
 import { restoreElements } from "@excalidraw/excalidraw/data/restore";
 import { getFormFactor } from "@excalidraw/common";
 import { getNonDeletedElements } from "@excalidraw/element";
@@ -418,6 +420,61 @@ export const TabsConfirmDialog = () => {
     >
       <p className="clear-canvas__content">{c.text}</p>
     </ConfirmDialog>
+  );
+};
+
+const INTRO_KEY = "excalidraw-cracked:intro-seen";
+
+/** one-time welcome explaining the tab sidebar and browser storage */
+export const TabsIntroDialog = ({ actions }: { actions: TabActions }) => {
+  const [open, setOpen] = useState(() => {
+    try {
+      return !localStorage.getItem(INTRO_KEY);
+    } catch {
+      return false;
+    }
+  });
+  if (!open) {
+    return null;
+  }
+  const close = () => {
+    try {
+      localStorage.setItem(INTRO_KEY, "1");
+    } catch {}
+    setOpen(false);
+  };
+  return (
+    <Dialog
+      size="small"
+      title="Welcome to Excalidraw Cracked"
+      onCloseRequest={close}
+      className="ec-intro"
+    >
+      <p>
+        The main addition is the <strong>canvases sidebar</strong> on the
+        right: vertical tabs and groups, like Chrome. Every tab is its own
+        canvas.
+      </p>
+      <p>
+        Everything is saved in this browser only. Clearing site data, or
+        switching browser or computer, means starting empty. If you're unsure,
+        or want to move your canvases, use{" "}
+        <strong>Menu → Export all canvases (backup)</strong> to save them as a
+        JSON file, then <strong>Import backup…</strong> to bring them back.
+      </p>
+      <div className="ec-intro__actions">
+        <FilledButton
+          variant="outlined"
+          size="large"
+          label="Export backup now"
+          onClick={() => {
+            close();
+            actions.backup();
+          }}
+        />
+        <FilledButton size="large" label="Got it" onClick={close} />
+      </div>
+    </Dialog>
   );
 };
 

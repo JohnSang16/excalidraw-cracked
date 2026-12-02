@@ -45,6 +45,26 @@ exports[`Test MobileMenu > should initialize with welcome screen and hide once u
           transform="translate(-144.023 -51.76)"
         />
       </svg>
+      <svg
+        class="ExcalidrawLogo-text ExcalidrawLogo-cracked"
+        viewBox="0 0 300 55"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <text
+          fill="currentColor"
+          font-family="Excalifont, Virgil, cursive"
+          font-size="64"
+          lengthAdjust="spacingAndGlyphs"
+          stroke="currentColor"
+          stroke-linejoin="round"
+          stroke-width="3.5"
+          textLength="296"
+          x="0"
+          y="50"
+        >
+          CRACKED
+        </text>
+      </svg>
     </div>
   </div>
   <div

@@ -41,6 +41,29 @@ const LogoText = () => (
   </svg>
 );
 
+const LogoCracked = () => (
+  <svg
+    viewBox="0 0 300 55"
+    xmlns="http://www.w3.org/2000/svg"
+    className="ExcalidrawLogo-text ExcalidrawLogo-cracked"
+  >
+    <text
+      x="0"
+      y="50"
+      textLength="296"
+      lengthAdjust="spacingAndGlyphs"
+      fontFamily="Excalifont, Virgil, cursive"
+      fontSize="64"
+      fill="currentColor"
+      stroke="currentColor"
+      strokeWidth="3.5"
+      strokeLinejoin="round"
+    >
+      CRACKED
+    </text>
+  </svg>
+);
+
 type LogoSize = "xs" | "small" | "normal" | "large" | "custom" | "mobile";
 
 interface LogoProps {
@@ -64,6 +87,7 @@ export const ExcalidrawLogo = ({
     <div className={`ExcalidrawLogo is-${size}`} style={style}>
       <LogoIcon />
       {withText && <LogoText />}
+      {withText && <LogoCracked />}
     </div>
   );
 };
